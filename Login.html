@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EXPECTION L SIGN IN</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&family=Nosifer&display=swap"
+    rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: linear-gradient(-45deg, #0a0a2a, #1a1a3a, #2a1a3a, #3a1a2a);
+      background-size: 400% 400%;
+      animation: gradientBG 15s ease infinite;
+      color: #fff;
+      font-family: 'UnifrakturCook', cursive;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    @keyframes gradientBG {
+      0% {
+        background-position: 0% 50%;
+      }
+      50% {
+        background-position: 100% 50%;
+      }
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+
+    /* RGB Background Animation */
+    .rgb-background {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .rgb-circle {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+      opacity: 0.6;
+      animation: float 15s infinite linear;
+    }
+
+    .circle-1 {
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, #ff0080, transparent);
+      top: 10%;
+      left: 10%;
+      animation-delay: 0s;
+    }
+
+    .circle-2 {
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, #0080ff, transparent);
+      bottom: 10%;
+      right: 10%;
+      animation-delay: -5s;
+    }
+
+    .circle-3 {
+      width: 350px;
+      height: 350px;
+      background: radial-gradient(circle, #80ff00, transparent);
+      top: 50%;
+      left: 70%;
+      animation-delay: -10s;
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translate(0, 0) rotate(0deg);
+      }
+      25% {
+        transform: translate(20px, 20px) rotate(90deg);
+      }
+      50% {
+        transform: translate(0, 40px) rotate(180deg);
+      }
+      75% {
+        transform: translate(-20px, 20px) rotate(270deg);
+      }
+    }
+
+    .card {
+      background: rgba(20, 20, 40, 0.7);
+      border: 1px solid rgba(100, 100, 255, 0.3);
+      backdrop-filter: blur(12px);
+      padding: 30px 24px;
+      border-radius: 20px;
+      width: 100%;
+      max-width: 400px;
+      z-index: 2;
+      text-align: center;
+      box-shadow: 0 0 30px rgba(80, 80, 255, 0.4);
+      animation: fadeIn 1s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(
+        45deg,
+        transparent, 
+        rgba(255, 0, 128, 0.1), 
+        rgba(0, 128, 255, 0.1),
+        rgba(128, 255, 0, 0.1),
+        transparent
+      );
+      transform: rotate(0deg);
+      animation: rgbBorder 8s linear infinite;
+      z-index: -1;
+    }
+
+    @keyframes rgbBorder {
+      0% {
+        transform: rotate(0deg);
+      }
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .icon {
+      font-size: 34px;
+      color: #80ff00;
+      margin-bottom: 10px;
+      text-shadow: 0 0 12px rgba(128, 255, 0, 0.8);
+    }
+
+    .title {
+      font-size: 32px;
+      font-family: 'Nosifer', cursive;
+      color: #fff;
+      text-shadow: 0 0 10px #ff0080, 0 0 18px #0080ff;
+      margin-bottom: 8px;
+      animation: titleGlow 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes titleGlow {
+      from {
+        text-shadow: 0 0 10px #ff0080, 0 0 18px #0080ff;
+      }
+      to {
+        text-shadow: 0 0 15px #0080ff, 0 0 25px #80ff00;
+      }
+    }
+
+    .subtitle {
+      font-size: 12px;
+      color: #80ff00;
+      font-family: 'Poppins', sans-serif;
+      margin-bottom: 25px;
+      text-shadow: 0 0 6px rgba(128, 255, 0, 0.7);
+    }
+
+    .form-group {
+      position: relative;
+      margin-bottom: 18px;
+    }
+
+    .form-group i {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #80ff00;
+      text-shadow: 0 0 8px rgba(128, 255, 0, 0.7);
+    }
+
+    input {
+      width: 100%;
+      padding: 14px 14px 14px 38px;
+      border-radius: 10px;
+      border: none;
+      background: rgba(10, 10, 30, 0.7);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 500;
+      box-shadow: inset 0 0 10px rgba(80, 80, 255, 0.3);
+      transition: all 0.3s ease;
+    }
+
+    input:focus {
+      outline: none;
+      box-shadow: inset 0 0 15px rgba(128, 255, 0, 0.5), 0 0 10px rgba(0, 128, 255, 0.5);
+      background: rgba(20, 20, 50, 0.8);
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      font-size: 15px;
+      background: linear-gradient(135deg, #ff0080, #0080ff);
+      color: white;
+      font-weight: 600;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      text-shadow: 0 0 6px rgba(0, 0, 0, 0.5);
+      position: relative;
+      overflow: hidden;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 128, 255, 0.7);
+    }
+
+    button::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: 0.5s;
+    }
+
+    button:hover::before {
+      left: 100%;
+    }
+
+    .buy-access {
+      margin-top: 16px;
+      display: inline-block;
+      font-size: 13px;
+      background: linear-gradient(135deg, #ff0080, #0080ff);
+      padding: 10px 18px;
+      color: white;
+      border-radius: 8px;
+      font-weight: 500;
+      text-decoration: none;
+      box-shadow: 0 0 12px rgba(0, 128, 255, 0.6);
+      font-family: Arial, sans-serif;
+      transition: all 0.3s ease;
+    }
+
+    .buy-access:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 20px rgba(128, 255, 0, 0.7);
+    }
+
+    .footer {
+      margin-top: 28px;
+      font-size: 10px;
+      color: #80ff00;
+      font-family: Arial, sans-serif;
+      text-shadow: 0 0 6px rgba(128, 255, 0, 0.7);
+    }
+
+    .toast {
+      position: absolute;
+      bottom: 60px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(135deg, #ff0080, #0080ff);
+      color: white;
+      padding: 12px 18px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: 0 0 12px rgba(0, 128, 255, 0.7);
+      opacity: 0;
+      animation: fadeInOut 3.8s ease forwards;
+      z-index: 10;
+    }
+
+    @keyframes fadeInOut {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, 20px);
+      }
+      10% {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+      90% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+        transform: translate(-50%, 20px);
+      }
+    }
+
+    .profile {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 50px;
+      margin-bottom: 30px;
+    }
+
+    .profile img {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      border: 2px solid #80ff00;
+      box-shadow: 0 0 12px rgba(128, 255, 0, 0.7);
+      transition: all 0.3s ease;
+    }
+
+    .profile img:hover {
+      box-shadow: 0 0 20px rgba(255, 0, 128, 0.8);
+      transform: scale(1.05);
+    }
+
+    .rgb-particles {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .particle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 0 10px currentColor;
+      animation: particleFloat 10s infinite linear;
+    }
+
+    @keyframes particleFloat {
+      0% {
+        transform: translateY(100vh) translateX(0);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      90% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-100px) translateX(20px);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="rgb-background">
+    <div class="rgb-circle circle-1"></div>
+    <div class="rgb-circle circle-2"></div>
+    <div class="rgb-circle circle-3"></div>
+  </div>
+  
+  <div class="rgb-particles" id="particles"></div>
+
+  <div class="card">
+    <div class="profile"><img src="https://j.top4top.io/p_3591jcfw10.jpeg"></div>
+    <div class="title">EXPECTION L</div>
+    <div class="subtitle">By mexsa211.</div>
+
+    <form method="POST" action="/auth">
+      <div class="form-group">
+        <i class="fas fa-user"></i>
+        <input type="text" name="username" placeholder="Username" required />
+      </div>
+      <div class="form-group">
+        <i class="fas fa-key"></i>
+        <input type="password" name="key" placeholder="Password" required />
+      </div>
+      <button type="submit" style="font-family: 'Nosifer', cursive;">
+        <i class="fas fa-biohazard" style="margin-right: 8px;"></i>
+        SIGN IN
+        <i class="fas fa-biohazard" style="margin-left: 8px;"></i>
+      </button>
+    </form>
+
+    <a class="buy-access" href="https://t.me/anonymousURA1991" target="_blank">
+      <i class="fas fa-coins"></i> BELI KEY AKSES
+    </a>
+    
+    <div class="footer">
+      &copy; ©2025 EXPECTION L CREATED
+    </div>
+  </div>
+
+  <div id="toast" class="toast" style="display:none;"></div>
+  
+  <script>
+    // Toast message handling
+    const params = new URLSearchParams(window.location.search);
+    const msg = params.get("msg");
+    if (msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.style.display = "block";
+    }
+
+    // Create RGB particles
+    const particlesContainer = document.getElementById('particles');
+    const colors = ['#ff0080', '#0080ff', '#80ff00'];
+    
+    for (let i = 0; i < 50; i++) {
+      const particle = document.createElement('div');
+      particle.classList.add('particle');
+      
+      // Random properties
+      const size = Math.random() * 4 + 2;
+      const color = colors[Math.floor(Math.random() * colors.length)];
+      const left = Math.random() * 100;
+      const delay = Math.random() * 10;
+      const duration = Math.random() * 10 + 10;
+      
+      particle.style.width = `${size}px`;
+      particle.style.height = `${size}px`;
+      particle.style.background = color;
+      particle.style.boxShadow = `0 0 10px ${color}`;
+      particle.style.left = `${left}vw`;
+      particle.style.animationDelay = `${delay}s`;
+      particle.style.animationDuration = `${duration}s`;
+      
+      particlesContainer.appendChild(particle);
+    }
+
+    // Add interactive hover effect to card
+    const card = document.querySelector('.card');
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      
+      const centerX = rect.width / 2;
+      const centerY = rect.height / 2;
+      
+      const angleY = (x - centerX) / 25;
+      const angleX = (centerY - y) / 25;
+      
+      card.style.transform = `perspective(1000px) rotateX(${angleX}deg) rotateY(${angleY}deg)`;
+    });
+    
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0)';
+    });
+  </script>
+</body>
+</html>
